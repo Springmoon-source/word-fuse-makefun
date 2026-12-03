@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD FUSE — spell a path, conduct the charge</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">&#9889;</div>
+      <div>
+        <h1>WORD&nbsp;FUSE</h1>
+        <p>Spell a path. Conduct the charge. Wake the core.</p>
+      </div>
+    </div>
+    <div class="top-stats" aria-label="game status">
+      <div class="stat"><span class="stat-label">Circuit</span><strong id="stat-circuit">1 / 3</strong></div>
+      <div class="stat"><span class="stat-label">Moves</span><strong id="stat-moves">0 / 5</strong></div>
+      <div class="stat"><span class="stat-label">Charge</span><strong id="stat-charge">0</strong></div>
+      <div class="stat"><span class="stat-label">Score</span><strong id="stat-score">0</strong></div>
+      <button id="btn-sound" class="icon-btn" type="button" title="Toggle sound (M)">&#128266;</button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-card" aria-label="letter circuit board">
+      <div id="board-head">
+        <div>
+          <h2 id="level-name">First Spark</h2>
+          <p id="level-goal">Power the gate letter and bank 120 charge.</p>
+        </div>
+        <div id="move-pips" aria-label="moves left"></div>
+      </div>
+      <div id="board-wrap">
+        <svg id="board" viewBox="0 28 860 472" role="img"
+             aria-label="A network of letter nodes between a power source and a core"></svg>
+        <div id="sparks" aria-hidden="true"></div>
+        <div id="overlay" class="hidden"></div>
+      </div>
+      <div id="feedback" role="status">Trace a word from a glowing entry letter.</div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="howto">
+        <h3>HOW TO PLAY</h3>
+        <ol>
+          <li><b>Trace</b> a word along the wires, starting at a glowing entry or live letter.</li>
+          <li><b>Detonate</b> a real word of 3+ letters: its letters go live and extend your frontier.</li>
+          <li><b>Wake the core:</b> power the gold gate letter <i>and</i> bank enough charge before moves run out. Long words carry far more charge.</li>
+        </ol>
+        <p class="controls"><b>Click / drag</b> letters or <b>type</b> them &middot; <b>Enter</b> detonate &middot; <b>Backspace</b> undo letter &middot; <b>Esc</b> clear &middot; <b>?</b> hint</p>
+      </section>
+
+      <section class="panel" id="tray-panel">
+        <div class="tray-head">
+          <span>YOUR WORD</span>
+          <span id="word-verdict">trace letters&hellip;</span>
+        </div>
+        <div id="word-tray" aria-live="polite"></div>
+        <div id="charge-meter" aria-label="charge progress">
+          <div id="charge-fill"></div>
+          <span id="charge-text">0 / 120 charge</span>
+        </div>
+        <div class="btn-row">
+          <button id="btn-detonate" class="primary" type="button">&#9889; DETONATE</button>
+          <button id="btn-clear" type="button">Clear</button>
+          <button id="btn-hint" type="button">Hint</button>
+          <button id="btn-rewind" type="button">Rewind</button>
+        </div>
+      </section>
+
+      <section class="panel" id="words-panel">
+        <h3>DETONATED</h3>
+        <div id="used-words"><span class="empty">No words yet. The fuse is cold.</span></div>
+        <div id="level-tabs" role="tablist" aria-label="choose circuit"></div>
+      </section>
+    </aside>
+  </main>
+  <footer>An original word-circuit puzzle &middot; 3 circuits &middot; no network, no install &middot; every letter you spell becomes wire.</footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
